@@ -145,12 +145,14 @@ if (horaDecimal >= 12 && horaDecimal < 18) {
         }
     }
     if (horaDecimal >= 16 && horaDecimal < 17) {
-        clareamento = Math.pow(horaDecimal - 16,1.5);
+        clareamento = horaDecimal - 16;
+        
+        
+        let red = 86 + (239 - 86) * clareamento;
+        let green = 204 + (190 - 204) * clareamento;
+        let blue = 242 + (160 - 242) * clareamento;
 
-        let red = 86 + (220 - 86) * clareamento;
-        let green = 204 + (175 - 204) * clareamento;
-        let blue = 242 + (150 - 242) * clareamento;
-        corceu = `linear-gradient(to bottom, rgb(${red}, ${green}, ${blue})0% ,#f6b36b 45%, #f6b36b 100%)`;
+        corceu = `linear-gradient(to bottom, rgb(${red}, ${green}, ${blue}),#004e92 100%)`;
 
         if (ceu) {ceu.style.background = corceu;}
     }
@@ -163,7 +165,7 @@ if (horaDecimal >= 12 && horaDecimal < 18) {
         let green = 163 + (100 - 163) * progessoNoite;
         let blue = 107 + (81 - 107) * progessoNoite;
 
-        corceu = `linear-gradient(to bottom,rgb(${red}, ${green}, ${blue}) 0% , #d99b70 60%, #F6B36B 75%)`;
+        corceu = `linear-gradient(to bottom, #2f80ed,rgb(${red}, ${green}, ${blue}) 45% , #d99b70 60%, #F6B36B 75%)`;
         
         if (ceu) {ceu.style.background = corceu;}
     }
