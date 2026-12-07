@@ -139,7 +139,9 @@ if (horaDecimal >= 12 && horaDecimal < 18) {
         let red = 86 + (239 - 86) * clareamento;
         let green = 204 + (175 - 204) * clareamento;
         let blue = 242 + (130 - 242) * clareamento;
+
         corceu = `linear-gradient(to bottom, #56ccf2 0%, rgb(${red}, ${green}, ${blue}) 45%, #ffc27a 100%)`;
+        
         if (ceu) {
             ceu.style.background = corceu;
         }
@@ -148,11 +150,27 @@ if (horaDecimal >= 12 && horaDecimal < 18) {
         clareamento = horaDecimal - 16;
         
         
-        let red = 86 + (239 - 86) * clareamento;
-        let green = 204 + (190 - 204) * clareamento;
-        let blue = 242 + (160 - 242) * clareamento;
+        let red = 86 + (47 - 86) * clareamento;
+        let green = 204 + (128 - 204) * clareamento;
+        let blue = 242 + (237 - 242) * clareamento;
 
-        corceu = `linear-gradient(to bottom, rgb(${red}, ${green}, ${blue}),#004e92 100%)`;
+        let redMeio = 239;
+        let greenMeio = 175 + (163 - 175) * clareamento
+        let blueMeio = 130 + (107 - 130) * clareamento
+
+        let redBaixo = 255 + (217 - 255) * clareamento
+        let greenBaixo = 194 + (155 - 194) * clareamento
+        let blueBaixo = 122 + (112 - 122) * clareamento
+
+        let redHorizonte = 255 + (246 - 255) * clareamento
+        let greenHorizonte = 194 + (179 - 194) * clareamento
+        let blueHorizonte = 122 + (107 - 122) * clareamento
+
+        corceu = `linear-gradient(to bottom, 
+        rgb(${red}, ${green}, ${blue}) 0%,
+        rgb(${redBaixo}, ${greenBaixo}, ${blueBaixo}) 45%, 
+        rgb(${redMeio}, ${greenMeio}, ${blueMeio}) 60%,
+        rgb(${redHorizonte}, ${greenHorizonte}, ${blueHorizonte}) 75%)`;
 
         if (ceu) {ceu.style.background = corceu;}
     }
@@ -161,18 +179,66 @@ if (horaDecimal >= 12 && horaDecimal < 18) {
         let progessoNoite = Math.max(0, Math.min(1, horaDecimal - 17 ));
         progessoNoite = Math.pow(progessoNoite, 1.5);
 
-        let red = 239 + (38 - 239) * progessoNoite;
-        let green = 163 + (100 - 163) * progessoNoite;
-        let blue = 107 + (81 - 107) * progessoNoite;
+        let red = 47 + (20 - 47) * progessoNoite;
+        let green = 128 + (55 - 128) * progessoNoite;
+        let blue = 237 + (110 - 237) * progessoNoite;
 
-        corceu = `linear-gradient(to bottom, #2f80ed,rgb(${red}, ${green}, ${blue}) 45% , #d99b70 60%, #F6B36B 75%)`;
+        let redMeio = 239 + (110 - 239) * progessoNoite;
+        let greenMeio = 163 + (65 - 163) * progessoNoite;
+        let blueMeio = 107 + (100 - 107) * progessoNoite;
+
+        let redBaixo = 217 +(90 - 217) * progessoNoite;
+        let greenBaixo = 155 +(65 - 155) * progessoNoite;
+        let blueBaixo = 112 +(100 - 112) * progessoNoite;
+
+        let redHorizonte = 246 + (130 - 246) * progessoNoite;
+        let greenHorizonte = 179 + (85 - 179) * progessoNoite;
+        let blueHorizonte = 107 + (100 - 107) * progessoNoite;
+
+        corceu = `linear-gradient(to bottom,
+         rgb(${red}, ${green}, ${blue}) 0%, 
+         rgb(${redBaixo}, ${greenBaixo}, ${blueBaixo}) 45%,
+         rgb(${redMeio}, ${greenMeio}, ${blueMeio}) 60%,
+         rgb(${redHorizonte}, ${greenHorizonte}, ${blueHorizonte}) 75%)`;
         
         if (ceu) {ceu.style.background = corceu;}
     }
 }
-    if (hora >= 18 && hora < 24) {
-        horanoite = horaDecimal - 18;
-        clareamento = (horaDecimal - 18) / 6;
+        if (horaDecimal >= 18 && horaDecimal < 18.5) {
+        
+        let progressoCrepusculo = (horaDecimal - 18) / 0.5;
+        progressoCrepusculo = Math.max(0, Math.min(1, progressoCrepusculo));
+        progressoCrepusculo = Math.pow(progressoCrepusculo, 1.5)
+
+        let red = 20 + (0 - 20) * progressoCrepusculo;
+        let green = 55 + (4 - 55) * progressoCrepusculo;
+        let blue = 110 + (40 - 110) * progressoCrepusculo;
+
+        let redMeio = 110 + (0 - 110) * progressoCrepusculo;
+        let greenMeio = 65 + (4 - 65) * progressoCrepusculo;
+        let blueMeio = 100 + (40 - 100) * progressoCrepusculo;
+
+        let redBaixo = 90 + (0 - 90) * progressoCrepusculo;
+        let greenBaixo = 65 + (4 - 65) * progressoCrepusculo;
+        let blueBaixo = 100 + (40 - 100) * progressoCrepusculo;
+
+        let redHorizonte = 130 + (15 - 130) * progressoCrepusculo;
+        let greenHorizonte = 85 + (20 - 85) * progressoCrepusculo;
+        let blueHorizonte = 100 + (45 - 100) * progressoCrepusculo;
+
+        corceu = `linear-gradient(to bottom,
+        rgb(${red}, ${green}, ${blue}) 0%,
+        rgb(${redBaixo}, ${greenBaixo}, ${blueBaixo}) 45%,
+        rgb(${redMeio}, ${greenMeio}, ${blueMeio}) 60%,
+        rgb(${redHorizonte}, ${greenHorizonte}, ${blueHorizonte}) 75%)`;
+        
+        if(ceu)
+            ceu.style.background = corceu
+        }
+
+        if (horaDecimal >= 18.5 && horaDecimal < 24) {
+        horanoite = horaDecimal - 18.5;
+        clareamento = (horaDecimal - 18.5) / 6;
         opacity = 1 - clareamento;
         if (ceuTransicao) {
             ceuTransicao.style.opacity = opacity;
