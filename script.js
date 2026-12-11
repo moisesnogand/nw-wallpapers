@@ -1,6 +1,6 @@
 const modoTeste = true;
 const velocidadeTempo = 5;
-const horarioInicial = 15;
+const horarioInicial = 23;
 const minutoInicial = 50;
 const inicioTeste = Date.now();
 
@@ -114,16 +114,69 @@ if (lua) {
     let clareamento;
     let corceu;
 
+        if (hora >= 0 && hora < 6) {
+        horamadrugada = horaDecimal ;
+        let progressoamanha = Math.max(0, Math.min(1, (horaDecimal - 5) / 1));
+        clareamento = progressoamanha;
+        opacity = 1 - clareamento;
+
+        if (ceuTransicao) {
+            ceuTransicao.style.opacity = opacity;
+        }
+        let red = 0 + (86 - 0) * progressoamanha;
+        let green = 4 + (204 - 4) * progressoamanha;
+        let blue = 40 + (242 - 40) * progressoamanha;
+
+        let redBaixo = 0 + (86 - 0) * progressoamanha;
+        let greenBaixo = 20 + (204 - 20) * progressoamanha;
+        let blueBaixo = 60 + (242 - 60) * progressoamanha;
+
+        let redMeio = 0 + (86 - 0) * progressoamanha;
+        let greenMeio = 30 + (190 - 30) * progressoamanha;
+        let blueMeio = 70 + (220 - 70) * progressoamanha;
+
+        let redHorizonte = 0 + (245 - 0) * progressoamanha;
+        let greenHorizonte = 4 + (180 - 4) * progressoamanha;
+        let blueHorizonte = 40 + (155 - 40) * progressoamanha;
+
+        corceu = `linear-gradient(to bottom, 
+        rgb(${red}, ${green}, ${blue}) 0%,
+        rgb(${redBaixo}, ${greenBaixo}, ${blueBaixo}) 45%,
+        rgb(${redMeio}, ${greenMeio}, ${blueMeio}) 60%,
+        rgb(${redHorizonte}, ${greenHorizonte}, ${blueHorizonte}) 75%)`;
+        
+        console.log("Hora:", horaDecimal, "Laranja:", progressoamanha, "RGB:", red, green, blue);
+        if (ceu) {
+            ceu.style.background = corceu;
+        }
+    }
+    else {
+        horamadrugada = horaDecimal
+    }
+
     if (hora >= 6 && hora < 12) {
         horamanha = horaDecimal - 6;
         clareamento = (horaDecimal - 6) / 6;       
         if (ceuTransicao) {
             ceuTransicao.style.opacity = clareamento;
         }
-        let red = 80 + (86 - 80) * clareamento;
-        let green = 150 + (204 - 150) * clareamento;
-        let blue = 190 + (242 - 190) * clareamento;
-        corceu = `linear-gradient(to bottom, #56ccf2 0%, rgb(${red}, ${green}, ${blue}) -10%, #2f80ed 55%)`;
+        let red = 86 + (80 - 86) * clareamento;
+        let green = 204 + (250 - 204) * clareamento;
+        let blue = 242 + (190 - 242) * clareamento;
+
+        let redbaixo = 245;
+        let greenbaixo = 205;
+        let bluebaixo = 195;
+
+        let redMeio = 255;
+        let greenMeio = 205;
+        let blueMeio = 185;
+
+        let redHorizonte = 255;
+        let greenHorizonte = 205;
+        let blueHorizonte = 185;
+
+        corceu = `linear-gradient(to bottom, rgb(${red}, ${green}, ${blue}) -10%, #56ccf2 0%, #2f80ed 55%)`;
         if (ceu) {
             ceu.style.background = corceu;
         }
@@ -252,33 +305,6 @@ if (horaDecimal >= 12 && horaDecimal < 18) {
         if (ceu) {
             ceu.style.background = corceu;
         }
-    }
-    if (hora >= 0 && hora < 6) {
-        horamadrugada = horaDecimal ;
-        clareamento = Math.max(0, Math.min(1, (horaDecimal - 4 )/ 2));
-        opacity = 1 - clareamento;
-    if (ceuTransicao) {  
-    ceuTransicao.style.opacity = opacity;
-    }
-        let progressolaranja = Math.max(0, Math.min(1, (horaDecimal - 4)));
-        let progressoamanha = Math.max(0, Math.min(1, horaDecimal - 5));
-
-        let red = 0 + (255 - 0) * progressolaranja;
-        let green = 4 + (153 - 4) * progressolaranja;
-        let blue = 40 + (107 - 40) * progressolaranja;
-        
-        red = red + (86 - red) * progressoamanha;
-        green = green + (204 - green) * progressoamanha;
-        blue = blue + (242 - blue) * progressoamanha;
-
-        corceu = `linear-gradient(to bottom, #000428 -10%, #004e92 10%, rgb(${red}, ${green}, ${blue}) 55%)`;
-        console.log("Hora:", horaDecimal, "Laranja:", progressolaranja, "RGB:", red, green, blue);
-        if (ceu) {
-            ceu.style.background = corceu;
-        }
-    }
-    else {
-        horamadrugada = horaDecimal
     }
 
 const botao = document.getElementById("entra");
